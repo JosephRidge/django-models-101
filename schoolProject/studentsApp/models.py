@@ -1,0 +1,24 @@
+from django.db import models
+
+# Create your models here.
+class Course(models.Model):
+    course = models.CharField(max_length = 200)
+    description = models.TextField()
+    duration_in_months = models.IntegerField()
+    school_name = models.CharField(max_length=200)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    
+    def __str__(self):
+        return f"COURSE: {self.course} || DURATION: {self.duration_in_months} months "
+
+class Student(models.Model):
+    name = models.CharField(max_length = 200)
+    age = models.IntegerField()
+    dob = models.DateField()
+    # course = models.ForeignKey(Course, models.SET_NULL, blank=True,null=True,)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    
+    def __str__(self):
+        return self.name

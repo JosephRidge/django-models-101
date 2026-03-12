@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+    <div class="container">
+      
+     <h1>{{student.name}}</h1>
+     <h3>{{student.age}}</h3>
+     <h3>{{student.dob}}</h3>
+     <h4 class="bg-success">{{student.created_at}}</h4>
+     <h4 class="bg-warning">{{student.updated_at}}</h4>
+      
+        <img src="{% static '/svgs/news_guy.svg' %}" width="100" height="100" alt="">
+    </div>
+{% endblock %}
